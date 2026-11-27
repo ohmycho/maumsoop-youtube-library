@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <!--
   마음숲 라이브러리 (예전 이름: 마음숲 영상 라이브러리)
-  버전: v1.6.3 (2026-11-21) — 검색 키워드 '분당 심리코칭·분당 심리상담·분당 마음숲': 제목·설명·키워드·구조화 데이터·canonical, 검색창 아래 한 줄
+  버전: v1.6.4 (2026-11-28) — 방문 통계에서 대표님 기기 빼기: 주소 뒤에 ?notrack 을 붙여 한 번 열면 그 기기는 구글 애널리틱스에 안 잡힘(?track 으로 되돌림, 기기·브라우저마다 따로)
+  v1.6.3 (2026-11-21) — 검색 키워드 '분당 심리코칭·분당 심리상담·분당 마음숲': 제목·설명·키워드·구조화 데이터·canonical, 검색창 아래 한 줄
   v1.6.2 (2026-11-18) — 빨리 뜨게: 휴대폰에 화면 저장(sw.js)
   v1.6.1 (2026-11-18) — 구글 애널리틱스(G-8RPRY677HC): 방문·영상 재생·문구 복사·토크 연결 클릭 수
   v1.6 (2026-11-16)
@@ -21,7 +22,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="version" content="v1.6.3">
+  <meta name="version" content="v1.6.4">
   <title>마음숲 라이브러리 | 분당 마음숲심리코칭 고민별 영상 · 분당 심리상담·심리코칭</title>
   <meta name="description" content="분당 마음숲심리코칭(분당 심리상담·분당 심리코칭)의 영상 400여 개를 등교거부·스마트폰·무기력·부모 내면치유 등 우리 집 고민별로 찾아보세요. 김지연 박사와 마음숲 코치들의 무료 영상 모음.">
   <meta name="keywords" content="분당 심리코칭, 분당 심리상담, 분당 마음숲, 마음숲심리코칭, 마음숲, 분당 정자동 심리상담, 분당 부모상담, 분당 청소년상담, 김지연 박사">
@@ -97,9 +98,12 @@
       overflow: hidden;
     }
   </style>
-<!-- 구글 애널리틱스 (마음숲심리코칭 · G-8RPRY677HC) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-8RPRY677HC"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-8RPRY677HC');</script>
+<!-- 구글 애널리틱스 (마음숲심리코칭 · G-8RPRY677HC) · 주소 뒤에 ?notrack 으로 한 번 열면 이 기기는 통계에서 빠짐(?track 으로 되돌림) -->
+<script>(function(){var K='msq_notrack',q=location.search,off=false,chg='';try{if(/[?&]notrack(=|&|$)/.test(q)){localStorage.setItem(K,'1');chg='off';}if(/[?&]track(=|&|$)/.test(q)){localStorage.removeItem(K);chg='on';}off=localStorage.getItem(K)==='1';}catch(e){}
+window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments);};
+if(chg)document.addEventListener('DOMContentLoaded',function(){var d=document.createElement('div');d.textContent=chg==='off'?'이 기기는 이제 방문 통계에서 빠져요':'이 기기도 다시 방문 통계에 잡혀요';d.style.cssText='position:fixed;left:50%;top:16px;transform:translateX(-50%);z-index:9999;background:#333d4b;color:#fff;font-size:15px;padding:12px 18px;border-radius:14px;max-width:calc(100% - 40px);text-align:center';document.body.appendChild(d);setTimeout(function(){d.remove();},3500);try{history.replaceState(null,'',location.pathname+location.search.replace(/([?&])(no)?track(=[^&]*)?&?/,'$1').replace(/[?&]$/,'')+location.hash);}catch(e){}});
+if(off){window['ga-disable-G-8RPRY677HC']=true;return;}
+gtag('js',new Date());gtag('config','G-8RPRY677HC');var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-8RPRY677HC';document.head.appendChild(s);})();</script>
 </head>
 <body class="text-slate-800 pb-24 overflow-x-hidden">
 
@@ -125,7 +129,7 @@
         </div>
         <p class="mt-2 text-xs text-slate-500">예: 등교거부, 스마트폰, 자존감 · 입력하면 바로 검색됩니다.</p>
         <p style="margin-top:6px;font-size:12px;color:#64748b;">분당 심리상담·분당 심리코칭 <a href="https://maumsoop.com/" style="color:#2F5D46;font-weight:600">분당 마음숲</a> · 031-205-5015</p>
-        <p style="margin-top:4px;font-size:10px;color:#94a3b8;">v1.6.3 · 2026.11.21 · 이용 통계: 구글 애널리틱스</p>
+        <p style="margin-top:4px;font-size:10px;color:#94a3b8;">v1.6.4 · 2026.11.28 · 이용 통계: 구글 애널리틱스</p>
       </div>
 
       <!-- 2. 모바일용 필터 토글 버튼 (모바일에서만 노출) -->
