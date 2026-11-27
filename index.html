@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <!--
   마음숲 라이브러리 (예전 이름: 마음숲 영상 라이브러리)
-  버전: v1.6.4 (2026-11-28) — 방문 통계에서 대표님 기기 빼기: 주소 뒤에 ?notrack 을 붙여 한 번 열면 그 기기는 구글 애널리틱스에 안 잡힘(?track 으로 되돌림, 기기·브라우저마다 따로)
+  버전: v1.6.5 (2026-11-28) — 마음숲 토크 배너를 검색창 위에서 빼고 오른쪽 아래 작은 버튼으로(내려 읽는 동안 숨김), 지역 안내 한 줄·버전·통계 안내를 맨 아래로
+  v1.6.4 (2026-11-28) — 방문 통계에서 대표님 기기 빼기: 주소 뒤에 ?notrack 을 붙여 한 번 열면 그 기기는 구글 애널리틱스에 안 잡힘(?track 으로 되돌림, 기기·브라우저마다 따로)
   v1.6.3 (2026-11-21) — 검색 키워드 '분당 심리코칭·분당 심리상담·분당 마음숲': 제목·설명·키워드·구조화 데이터·canonical, 검색창 아래 한 줄
   v1.6.2 (2026-11-18) — 빨리 뜨게: 휴대폰에 화면 저장(sw.js)
   v1.6.1 (2026-11-18) — 구글 애널리틱스(G-8RPRY677HC): 방문·영상 재생·문구 복사·토크 연결 클릭 수
@@ -22,7 +23,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="version" content="v1.6.4">
+  <meta name="version" content="v1.6.5">
   <title>마음숲 라이브러리 | 분당 마음숲심리코칭 고민별 영상 · 분당 심리상담·심리코칭</title>
   <meta name="description" content="분당 마음숲심리코칭(분당 심리상담·분당 심리코칭)의 영상 400여 개를 등교거부·스마트폰·무기력·부모 내면치유 등 우리 집 고민별로 찾아보세요. 김지연 박사와 마음숲 코치들의 무료 영상 모음.">
   <meta name="keywords" content="분당 심리코칭, 분당 심리상담, 분당 마음숲, 마음숲심리코칭, 마음숲, 분당 정자동 심리상담, 분당 부모상담, 분당 청소년상담, 김지연 박사">
@@ -117,7 +118,6 @@ gtag('js',new Date());gtag('config','G-8RPRY677HC');var s=document.createElement
           <img src="/favicon.svg" alt="" style="width:36px;height:36px;border-radius:10px;flex:none"><span><span style="color:#2F5D46">마음숲</span> 라이브러리</span>
         </h1>
         
-        <a href="https://talk.maumsoop.com/?from=library" target="_blank" rel="noopener" style="display:block;width:100%;max-width:42rem;margin:0 0 12px;padding:10px 14px;border-radius:12px;background:#eef5f0;border:1px solid #cfe3d6;color:#2F5D46;font-size:14px;text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center">🌙 혼자 버거울 때, <b>마음숲 토크</b>에 털어놓기 →</a>
         <div class="relative w-full max-w-2xl">
           <label for="searchInput" class="sr-only">영상 통합 검색</label>
           <span class="absolute left-5 top-1/2 -translate-y-1/2 text-slate-400 text-lg" aria-hidden="true">🔍</span>
@@ -128,8 +128,6 @@ gtag('js',new Date());gtag('config','G-8RPRY677HC');var s=document.createElement
             class="hidden absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 p-1 text-sm font-bold">✕</button>
         </div>
         <p class="mt-2 text-xs text-slate-500">예: 등교거부, 스마트폰, 자존감 · 입력하면 바로 검색됩니다.</p>
-        <p style="margin-top:6px;font-size:12px;color:#64748b;">분당 심리상담·분당 심리코칭 <a href="https://maumsoop.com/" style="color:#2F5D46;font-weight:600">분당 마음숲</a> · 031-205-5015</p>
-        <p style="margin-top:4px;font-size:10px;color:#94a3b8;">v1.6.4 · 2026.11.28 · 이용 통계: 구글 애널리틱스</p>
       </div>
 
       <!-- 2. 모바일용 필터 토글 버튼 (모바일에서만 노출) -->
@@ -193,6 +191,16 @@ gtag('js',new Date());gtag('config','G-8RPRY677HC');var s=document.createElement
     <div class="text-xs text-slate-600 mb-4 truncate">💡 <strong>상담 문구</strong>는 고친 뒤 복사할 수 있어요</div>
     <div id="cardList" class="space-y-4"></div>
   </main>
+
+  <!-- v1.6.5: 지역 안내·버전·통계 안내는 맨 아래로 -->
+  <footer style="max-width:64rem;margin:0 auto;padding:32px 16px 104px;text-align:center;">
+    <p style="font-size:12px;color:#64748b;">분당 심리상담·분당 심리코칭 <a href="https://maumsoop.com/" style="color:#2F5D46;font-weight:600">분당 마음숲</a> · 031-205-5015</p>
+    <p style="margin-top:4px;font-size:10px;color:#94a3b8;">v1.6.5 · 2026.11.28 · 이용 통계: 구글 애널리틱스</p>
+  </footer>
+
+  <!-- v1.6.5: 마음숲 토크 바로가기 — 오른쪽 아래 작은 버튼. 아래로 내릴 땐 숨고, 위로 올리거나 맨 위·맨 아래에선 보임 -->
+  <a id="talkFab" href="https://talk.maumsoop.com/?from=library" target="_blank" rel="noopener" aria-label="마음숲 토크에 털어놓기"
+    style="position:fixed;right:16px;bottom:24px;z-index:40;display:flex;align-items:center;gap:6px;height:44px;padding:0 16px;border-radius:22px;background:#2F5D46;color:#fff;font-size:14px;font-weight:600;text-decoration:none;white-space:nowrap;box-shadow:0 4px 14px rgba(15,23,42,.18);transition:transform .25s ease,opacity .25s ease;">🌙 마음숲 토크</a>
 
   <!-- 좌측 하단 맨 위로 가기 버튼 -->
   <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})" aria-label="페이지 맨 위로 이동"
@@ -1295,5 +1303,12 @@ gtag('js',new Date());gtag('config','G-8RPRY677HC');var s=document.createElement
 })();
 </script>
 <script>if("serviceWorker" in navigator)addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){});});</script>
+<script>
+/* v1.6.5: 토크 버튼은 내려 읽는 동안 숨김 */
+(function(){var f=document.getElementById('talkFab');if(!f)return;var last=window.scrollY,hidden=false;
+function set(h){if(h===hidden)return;hidden=h;f.style.transform=h?'translateY(90px)':'';f.style.opacity=h?'0':'1';f.style.pointerEvents=h?'none':'';}
+window.addEventListener('scroll',function(){var y=window.scrollY,atEnd=window.innerHeight+y>=document.documentElement.scrollHeight-80;
+if(y<120||atEnd)set(false);else if(y>last+6)set(true);else if(y<last-6)set(false);last=y;},{passive:true});})();
+</script>
 </body>
 </html>
