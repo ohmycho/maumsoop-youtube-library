@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <!--
   마음숲 라이브러리 (예전 이름: 마음숲 영상 라이브러리)
-  버전: v1.6.5 (2026-11-28) — 마음숲 토크 배너를 검색창 위에서 빼고 오른쪽 아래 작은 버튼으로(내려 읽는 동안 숨김), 지역 안내 한 줄·버전·통계 안내를 맨 아래로
+  버전: v1.6.6 (2026-11-28) — 버전 표시를 화면 맨 위 오른쪽 구석으로 (맨 아래엔 지역 안내·통계 안내만)
+  v1.6.5 (2026-11-28) — 마음숲 토크 배너를 검색창 위에서 빼고 오른쪽 아래 작은 버튼으로(내려 읽는 동안 숨김), 지역 안내 한 줄·버전·통계 안내를 맨 아래로
   v1.6.4 (2026-11-28) — 방문 통계에서 대표님 기기 빼기: 주소 뒤에 ?notrack 을 붙여 한 번 열면 그 기기는 구글 애널리틱스에 안 잡힘(?track 으로 되돌림, 기기·브라우저마다 따로)
   v1.6.3 (2026-11-21) — 검색 키워드 '분당 심리코칭·분당 심리상담·분당 마음숲': 제목·설명·키워드·구조화 데이터·canonical, 검색창 아래 한 줄
   v1.6.2 (2026-11-18) — 빨리 뜨게: 휴대폰에 화면 저장(sw.js)
@@ -23,7 +24,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="version" content="v1.6.5">
+  <meta name="version" content="v1.6.6">
   <title>마음숲 라이브러리 | 분당 마음숲심리코칭 고민별 영상 · 분당 심리상담·심리코칭</title>
   <meta name="description" content="분당 마음숲심리코칭(분당 심리상담·분당 심리코칭)의 영상 400여 개를 등교거부·스마트폰·무기력·부모 내면치유 등 우리 집 고민별로 찾아보세요. 김지연 박사와 마음숲 코치들의 무료 영상 모음.">
   <meta name="keywords" content="분당 심리코칭, 분당 심리상담, 분당 마음숲, 마음숲심리코칭, 마음숲, 분당 정자동 심리상담, 분당 부모상담, 분당 청소년상담, 김지연 박사">
@@ -109,7 +110,8 @@ gtag('js',new Date());gtag('config','G-8RPRY677HC');var s=document.createElement
 <body class="text-slate-800 pb-24 overflow-x-hidden">
 
   <!-- 상단 헤더 & 검색/필터 영역 -->
-  <header class="bg-white border-b border-slate-200 shadow-sm">
+  <header class="bg-white border-b border-slate-200 shadow-sm" style="position:relative">
+    <span style="position:absolute;top:8px;right:12px;font-size:10px;color:#94a3b8;line-height:1;">v1.6.6 · 2026.11.28</span>
     <div class="max-w-5xl mx-auto px-4 py-6 sm:py-8">
       
       <!-- 1. 중앙 타이틀 & 대형 글로벌 검색창 -->
@@ -195,7 +197,7 @@ gtag('js',new Date());gtag('config','G-8RPRY677HC');var s=document.createElement
   <!-- v1.6.5: 지역 안내·버전·통계 안내는 맨 아래로 -->
   <footer style="max-width:64rem;margin:0 auto;padding:32px 16px 104px;text-align:center;">
     <p style="font-size:12px;color:#64748b;">분당 심리상담·분당 심리코칭 <a href="https://maumsoop.com/" style="color:#2F5D46;font-weight:600">분당 마음숲</a> · 031-205-5015</p>
-    <p style="margin-top:4px;font-size:10px;color:#94a3b8;">v1.6.5 · 2026.11.28 · 이용 통계: 구글 애널리틱스</p>
+    <p style="margin-top:4px;font-size:10px;color:#94a3b8;">이용 통계: 구글 애널리틱스</p>
   </footer>
 
   <!-- v1.6.5: 마음숲 토크 바로가기 — 오른쪽 아래 작은 버튼. 아래로 내릴 땐 숨고, 위로 올리거나 맨 위·맨 아래에선 보임 -->
