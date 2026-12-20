@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <!--
   마음숲 라이브러리 (예전 이름: 마음숲 영상 라이브러리)
-  버전: v1.6.6 (2026-11-28) — 버전 표시를 화면 맨 위 오른쪽 구석으로 (맨 아래엔 지역 안내·통계 안내만)
+  버전: v1.7.0 (2026-12-20) — '마음숲 코치 강의' 칸(검색창 아래, 영상 목록 위): 전문가 코치 강의를 재생목록 단위로. 목록은 홈페이지 서버 maumsoop.com/api/coach-courses(유튜브 재생목록 읽기, 일부공개 포함). 검색·주제·키워드 선택 중엔 숨김. 미리 공개 땐 바로 재생, 1월 플러스 전환 후엔 🔒+유튜브 이동. 첫: 김보윤 코치 '나무인형 치유기법'
+  v1.6.6 (2026-11-28) — 버전 표시를 화면 맨 위 오른쪽 구석으로 (맨 아래엔 지역 안내·통계 안내만)
   v1.6.5 (2026-11-28) — 마음숲 토크 배너를 검색창 위에서 빼고 오른쪽 아래 작은 버튼으로(내려 읽는 동안 숨김), 지역 안내 한 줄·버전·통계 안내를 맨 아래로
   v1.6.4 (2026-11-28) — 방문 통계에서 대표님 기기 빼기: 주소 뒤에 ?notrack 을 붙여 한 번 열면 그 기기는 구글 애널리틱스에 안 잡힘(?track 으로 되돌림, 기기·브라우저마다 따로)
   v1.6.3 (2026-11-21) — 검색 키워드 '분당 심리코칭·분당 심리상담·분당 마음숲': 제목·설명·키워드·구조화 데이터·canonical, 검색창 아래 한 줄
@@ -24,7 +25,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="version" content="v1.6.6">
+  <meta name="version" content="v1.7.0">
   <title>마음숲 라이브러리 | 분당 마음숲심리코칭 고민별 영상 · 분당 심리상담·심리코칭</title>
   <meta name="description" content="분당 마음숲심리코칭(분당 심리상담·분당 심리코칭)의 영상 400여 개를 등교거부·스마트폰·무기력·부모 내면치유 등 우리 집 고민별로 찾아보세요. 김지연 박사와 마음숲 코치들의 무료 영상 모음.">
   <meta name="keywords" content="분당 심리코칭, 분당 심리상담, 분당 마음숲, 마음숲심리코칭, 마음숲, 분당 정자동 심리상담, 분당 부모상담, 분당 청소년상담, 김지연 박사">
@@ -106,12 +107,43 @@ window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(argu
 if(chg)document.addEventListener('DOMContentLoaded',function(){var d=document.createElement('div');d.textContent=chg==='off'?'이 기기는 이제 방문 통계에서 빠져요':'이 기기도 다시 방문 통계에 잡혀요';d.style.cssText='position:fixed;left:50%;top:16px;transform:translateX(-50%);z-index:9999;background:#333d4b;color:#fff;font-size:15px;padding:12px 18px;border-radius:14px;max-width:calc(100% - 40px);text-align:center';document.body.appendChild(d);setTimeout(function(){d.remove();},3500);try{history.replaceState(null,'',location.pathname+location.search.replace(/([?&])(no)?track(=[^&]*)?&?/,'$1').replace(/[?&]$/,'')+location.hash);}catch(e){}});
 if(off){window['ga-disable-G-8RPRY677HC']=true;return;}
 gtag('js',new Date());gtag('config','G-8RPRY677HC');var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-8RPRY677HC';document.head.appendChild(s);})();</script>
+  <style>
+    /* v1.7.0 마음숲 코치 강의 */
+    #ccBox{margin-bottom:24px}
+    #ccBox h2{font-size:17px;font-weight:700;color:#0f172a;margin:0 0 2px}
+    #ccBox .sub{font-size:13px;color:#64748b;margin-bottom:12px}
+    .cc-card{background:#fff;border:1px solid #e2e8f0;border-radius:16px;overflow:hidden}
+    .cc-cover{position:relative;display:block;width:100%;aspect-ratio:16/9;background:#e2e8f0}
+    .cc-cover img{width:100%;height:100%;object-fit:cover}
+    .cc-badge{position:absolute;left:10px;top:10px;font-size:12px;font-weight:600;background:#2F5D46;color:#fff;padding:3px 8px;border-radius:8px}
+    .cc-badge.plus{background:rgba(15,23,42,.8)}
+    .cc-play{position:absolute;right:10px;bottom:10px;width:44px;height:44px;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;display:flex;align-items:center;justify-content:center;font-size:16px}
+    .cc-body{padding:14px 16px 16px}
+    .cc-coach{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+    .cc-coach img{width:36px;height:36px;border-radius:50%;object-fit:cover;background:#e2e8f0}
+    .cc-coach b{display:block;font-size:14px;font-weight:600;color:#0f172a}
+    .cc-coach span{display:block;font-size:12px;color:#64748b}
+    .cc-body h3{font-size:17px;font-weight:700;color:#0f172a;margin:0 0 4px}
+    .cc-body p{font-size:14px;color:#334155}
+    .cc-meta{font-size:12px;color:#64748b;margin-top:6px}
+    .cc-eps{margin-top:10px}
+    .cc-ep{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:6px 0;color:inherit}
+    .cc-ep img{flex:none;width:88px;aspect-ratio:16/9;border-radius:8px;object-fit:cover;background:#e2e8f0}
+    .cc-ep .t{flex:1;min-width:0}
+    .cc-ep small{display:inline-block;font-size:11px;font-weight:600;color:#2F5D46;background:#E8F0EB;padding:1px 6px;border-radius:6px}
+    .cc-ep b{display:block;font-size:14px;font-weight:600;color:#0f172a;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .cc-ep .len{font-size:12px;color:#64748b}
+    .cc-acts{display:flex;gap:8px;margin-top:12px}
+    .cc-acts a,.cc-acts button{flex:1;display:flex;align-items:center;justify-content:center;min-height:44px;border-radius:12px;font-size:14px;font-weight:600}
+    .cc-acts .pri{background:#2F5D46;color:#fff}
+    .cc-acts .soft{background:#E8F0EB;color:#2F5D46}
+  </style>
 </head>
 <body class="text-slate-800 pb-24 overflow-x-hidden">
 
   <!-- 상단 헤더 & 검색/필터 영역 -->
   <header class="bg-white border-b border-slate-200 shadow-sm" style="position:relative">
-    <span style="position:absolute;top:8px;right:12px;font-size:10px;color:#94a3b8;line-height:1;">v1.6.6 · 2026.11.28</span>
+    <span style="position:absolute;top:8px;right:12px;font-size:10px;color:#94a3b8;line-height:1;">v1.7.0 · 2026.12.20</span>
     <div class="max-w-5xl mx-auto px-4 py-6 sm:py-8">
       
       <!-- 1. 중앙 타이틀 & 대형 글로벌 검색창 -->
@@ -183,6 +215,12 @@ gtag('js',new Date());gtag('config','G-8RPRY677HC');var s=document.createElement
 
   <!-- 메인 콘텐츠 영역 -->
   <main class="max-w-5xl mx-auto px-4 mt-6">
+    <!-- v1.7.0 마음숲 코치 강의 (maumsoop.com/api/coach-courses) · 검색·주제 선택 중엔 숨김 -->
+    <section id="ccBox" hidden>
+      <h2>마음숲 코치 강의</h2>
+      <p class="sub" id="ccSub">1월 마음숲플러스 시작 전까지 누구나 볼 수 있어요</p>
+      <div id="ccList" class="space-y-4"></div>
+    </section>
     <div class="flex items-center justify-between gap-2 mb-1.5">
       <div class="font-bold text-slate-800 text-sm min-w-0 truncate" role="status" aria-live="polite"><span id="resultContext">전체 영상</span> · <span id="videoCount" class="text-emerald-700">0</span>개</div>
       <div role="group" aria-label="정렬 기준" class="flex items-center flex-shrink-0" style="border:1px solid #cbd5e1;border-radius:10px;padding:2px;background:#fff;">
@@ -941,6 +979,60 @@ gtag('js',new Date());gtag('config','G-8RPRY677HC');var s=document.createElement
       renderCards();
     }
 
+    // v1.7.0 마음숲 코치 강의 — 홈페이지 서버(/api/coach-courses)가 유튜브 재생목록을 읽어 줌
+    let ccData = null;
+    function ccEsc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
+    function ccVisible() {
+      const box = document.getElementById("ccBox");
+      const has = ccData && ccData.courses && ccData.courses.some(c => c.items && c.items.length);
+      box.hidden = !(has && currentCategory === "전체" && !currentKeyword && !searchQuery);
+    }
+    function renderCoachCourses() {
+      const list = (ccData && ccData.courses || []).filter(c => c.items && c.items.length);
+      if (!list.length) { ccVisible(); return; }
+      const anyPlus = list.some(c => c.status === "plus");
+      document.getElementById("ccSub").textContent = anyPlus ? "마음숲플러스 회원이 볼 수 있는 코치 강의예요" : "1월 마음숲플러스 시작 전까지 누구나 볼 수 있어요";
+      document.getElementById("ccList").innerHTML = list.map(c => {
+        const plus = c.status === "plus";
+        const first = (c.items.find(i => i.label === "1강") || c.items[0]).id;
+        const photo = c.photo ? (/^https?:/.test(c.photo) ? c.photo : "https://maumsoop.com" + c.photo) : "";
+        const ep = i => {
+          const locked = plus && i.label !== "소개";
+          const inner = `<img src="https://i.ytimg.com/vi/${i.id}/mqdefault.jpg" alt="" loading="lazy"><span class="t">${i.label ? `<small>${ccEsc(i.label)}</small>` : ""}<b>${ccEsc(i.name)}</b>${i.len ? `<span class="len">${ccEsc(i.len)}</span>` : ""}</span><span aria-hidden="true">${locked ? "🔒" : "▶"}</span>`;
+          return locked
+            ? `<a class="cc-ep" href="https://www.youtube.com/watch?v=${i.id}" target="_blank" rel="noopener">${inner}</a>`
+            : `<button type="button" class="cc-ep" data-ccplay="${i.id}" data-title="${ccEsc(c.title + " " + (i.label ? i.label + " · " : "") + i.name)}">${inner}</button>`;
+        };
+        return `<article class="cc-card">
+          <button type="button" class="cc-cover" data-ccplay="${c.cover}" data-title="${ccEsc(c.title)}"><img src="https://i.ytimg.com/vi/${c.cover}/maxresdefault.jpg" alt="${ccEsc(c.coach + " " + c.title)}" loading="lazy" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='https://i.ytimg.com/vi/${c.cover}/hqdefault.jpg'}"><span class="cc-badge${plus ? " plus" : ""}">${plus ? "마음숲플러스" : "미리 공개"}</span><span class="cc-play">▶</span></button>
+          <div class="cc-body">
+            <div class="cc-coach">${photo ? `<img src="${ccEsc(photo)}" alt="${ccEsc(c.coach)} 사진" loading="lazy">` : ""}<div><b>${ccEsc(c.coach)}${c.field ? " · " + ccEsc(c.field) : ""}</b>${c.with ? `<span>함께: ${ccEsc(c.with)}</span>` : ""}</div></div>
+            <h3>${ccEsc(c.title)}</h3>
+            ${c.summary ? `<p>${ccEsc(c.summary)}</p>` : ""}
+            <p class="cc-meta">${plus ? "🔒 " : ""}강의 ${c.lessons}편 · ${plus ? "마음숲플러스 전용" : "1월부터 마음숲플러스 전용"}</p>
+            <div class="cc-eps">${c.items.map(ep).join("")}</div>
+            <div class="cc-acts">
+              ${plus ? `<a class="pri" href="https://www.youtube.com/channel/UC5x_pbRX9s0YQGwUbP79USw/join" target="_blank" rel="noopener">마음숲플러스 가입하기</a>` : `<button type="button" class="pri" data-ccplay="${first}" data-title="${ccEsc(c.title)}">▶ 1강부터 보기</button>`}
+              <a class="soft" href="${ccEsc(c.playlist)}" target="_blank" rel="noopener">유튜브에서 보기</a>
+            </div>
+          </div>
+        </article>`;
+      }).join("");
+      ccVisible();
+    }
+    document.addEventListener("click", e => {
+      const b = e.target.closest && e.target.closest("[data-ccplay]");
+      if (b) openModal(b.dataset.ccplay, b.dataset.title, b);
+    });
+    async function loadCoachCourses() {
+      try { const c = localStorage.getItem("msq_cc_v1"); if (c) { ccData = JSON.parse(c); renderCoachCourses(); } } catch (e) {}
+      try {
+        const r = await fetch("https://maumsoop.com/api/coach-courses");
+        const d = await r.json();
+        if (d && d.ok) { ccData = d; renderCoachCourses(); try { localStorage.setItem("msq_cc_v1", JSON.stringify(d)); } catch (e) {} }
+      } catch (e) {}
+    }
+
     function updateActiveFilterBar() {
       const bar = document.getElementById("activeFilterBar");
       const chips = document.getElementById("activeFilterChips");
@@ -956,6 +1048,7 @@ gtag('js',new Date());gtag('config','G-8RPRY677HC');var s=document.createElement
         activeItems.push(`<button onclick="clearSearch()" class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 border border-slate-300 font-semibold flex items-center gap-1 hover:bg-slate-200">검색: "${searchQuery}" <span>✕</span></button>`);
       }
 
+      if (typeof ccVisible === "function") ccVisible();
       if (activeItems.length > 0) {
         chips.innerHTML = activeItems.join("");
         bar.classList.remove("hidden");
@@ -1272,6 +1365,7 @@ gtag('js',new Date());gtag('config','G-8RPRY677HC');var s=document.createElement
       document.fonts.ready.then(scheduleDescriptionCheck);
     }
     init();
+    loadCoachCourses();
   </script>
 
 <script>
