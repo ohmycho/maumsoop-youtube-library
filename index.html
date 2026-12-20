@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <!--
   마음숲 라이브러리 (예전 이름: 마음숲 영상 라이브러리)
-  버전: v1.7.1 (2026-12-20) — 코치 강의: 강의 안내 영상 표시 '미리보기', 안내 줄 '1월부터 멤버십 전용으로 전환됩니다 (미리보기 제외)'
+  버전: v1.7.2 (2026-12-20) — 코치 강의를 홈페이지와 같게: 작은 카드 옆으로 넘기기(넓은 화면 한 줄 3장), 누르면 아래 창에 소개·강의 목록, 열 때마다 순서 섞기, 수는 '강의 3개 · 미리보기 1개'
+  v1.7.1 (2026-12-20) — 코치 강의: 강의 안내 영상 표시 '미리보기', 안내 줄 '1월부터 멤버십 전용으로 전환됩니다 (미리보기 제외)'
   v1.7.0 (2026-12-20) — '마음숲 코치 강의' 칸(검색창 아래, 영상 목록 위): 전문가 코치 강의를 재생목록 단위로. 목록은 홈페이지 서버 maumsoop.com/api/coach-courses(유튜브 재생목록 읽기, 일부공개 포함). 검색·주제·키워드 선택 중엔 숨김. 미리 공개 땐 바로 재생, 1월 플러스 전환 후엔 🔒+유튜브 이동. 첫: 김보윤 코치 '나무인형 치유기법'
   v1.6.6 (2026-11-28) — 버전 표시를 화면 맨 위 오른쪽 구석으로 (맨 아래엔 지역 안내·통계 안내만)
   v1.6.5 (2026-11-28) — 마음숲 토크 배너를 검색창 위에서 빼고 오른쪽 아래 작은 버튼으로(내려 읽는 동안 숨김), 지역 안내 한 줄·버전·통계 안내를 맨 아래로
@@ -26,7 +27,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="version" content="v1.7.1">
+  <meta name="version" content="v1.7.2">
   <title>마음숲 라이브러리 | 분당 마음숲심리코칭 고민별 영상 · 분당 심리상담·심리코칭</title>
   <meta name="description" content="분당 마음숲심리코칭(분당 심리상담·분당 심리코칭)의 영상 400여 개를 등교거부·스마트폰·무기력·부모 내면치유 등 우리 집 고민별로 찾아보세요. 김지연 박사와 마음숲 코치들의 무료 영상 모음.">
   <meta name="keywords" content="분당 심리코칭, 분당 심리상담, 분당 마음숲, 마음숲심리코칭, 마음숲, 분당 정자동 심리상담, 분당 부모상담, 분당 청소년상담, 김지연 박사">
@@ -109,42 +110,53 @@ if(chg)document.addEventListener('DOMContentLoaded',function(){var d=document.cr
 if(off){window['ga-disable-G-8RPRY677HC']=true;return;}
 gtag('js',new Date());gtag('config','G-8RPRY677HC');var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-8RPRY677HC';document.head.appendChild(s);})();</script>
   <style>
-    /* v1.7.0 마음숲 코치 강의 */
+    /* v1.7.2 마음숲 코치 강의 — 작은 카드 옆으로 넘기기, 누르면 아래 창 */
     #ccBox{margin-bottom:24px}
     #ccBox h2{font-size:17px;font-weight:700;color:#0f172a;margin:0 0 2px}
     #ccBox .sub{font-size:13px;color:#64748b;margin-bottom:12px}
-    .cc-card{background:#fff;border:1px solid #e2e8f0;border-radius:16px;overflow:hidden}
+    .cc-list{display:flex;gap:12px;margin:0 -16px;padding:0 16px 4px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 16px;scrollbar-width:none;overscroll-behavior-x:contain}
+    .cc-list::-webkit-scrollbar{display:none}
+    .cc-card{flex:0 0 248px;scroll-snap-align:start;background:#fff;border:1px solid #e2e8f0;border-radius:16px;overflow:hidden;text-align:left;display:flex;flex-direction:column}
     .cc-cover{position:relative;display:block;width:100%;aspect-ratio:16/9;background:#e2e8f0}
     .cc-cover img{width:100%;height:100%;object-fit:cover}
-    .cc-badge{position:absolute;left:10px;top:10px;font-size:12px;font-weight:600;background:#2F5D46;color:#fff;padding:3px 8px;border-radius:8px}
+    .cc-badge{position:absolute;left:8px;top:8px;font-size:11px;font-weight:600;background:#2F5D46;color:#fff;padding:3px 8px;border-radius:8px}
     .cc-badge.plus{background:rgba(15,23,42,.8)}
-    .cc-play{position:absolute;right:10px;bottom:10px;width:44px;height:44px;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;display:flex;align-items:center;justify-content:center;font-size:16px}
-    .cc-body{padding:14px 16px 16px}
-    .cc-coach{display:flex;align-items:center;gap:10px;margin-bottom:8px}
-    .cc-coach img{width:36px;height:36px;border-radius:50%;object-fit:cover;background:#e2e8f0}
-    .cc-coach b{display:block;font-size:14px;font-weight:600;color:#0f172a}
-    .cc-coach span{display:block;font-size:12px;color:#64748b}
-    .cc-body h3{font-size:17px;font-weight:700;color:#0f172a;margin:0 0 4px}
-    .cc-body p{font-size:14px;color:#334155}
-    .cc-meta{font-size:12px;color:#64748b;margin-top:6px}
-    .cc-eps{margin-top:10px}
-    .cc-ep{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:6px 0;color:inherit}
+    .cc-cbody{display:block;padding:10px 12px 12px}
+    .cc-coach{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+    .cc-coach img{flex:none;width:26px;height:26px;border-radius:50%;object-fit:cover;background:#e2e8f0}
+    .cc-coach b{font-size:12px;font-weight:600;color:#334155;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .cc-cbody h3{display:block;font-size:15px;font-weight:700;color:#0f172a;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .cc-meta{display:block;font-size:12px;color:#64748b;margin-top:2px}
+    @media (min-width:720px){.cc-list{flex-wrap:wrap;overflow:visible;margin:0;padding:0}.cc-card{flex:0 0 calc((100% - 24px)/3)}}
+    #ccSheet{position:fixed;inset:0;z-index:45;background:rgba(0,0,0,.45);display:none;align-items:flex-end;justify-content:center}
+    #ccSheet.open{display:flex}
+    #ccSheet .sh{width:100%;max-width:560px;max-height:85vh;max-height:85dvh;overflow-y:auto;overscroll-behavior:contain;background:#fff;border-radius:24px 24px 0 0;padding:12px 20px calc(20px + env(safe-area-inset-bottom))}
+    #ccSheet .grip{width:40px;height:4px;border-radius:2px;background:#cbd5e1;margin:0 auto 14px}
+    #ccSheet .hd{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+    #ccSheet .hd img{width:40px;height:40px;border-radius:50%;object-fit:cover;background:#e2e8f0}
+    #ccSheet .hd b{display:block;font-size:14px;font-weight:600;color:#0f172a}
+    #ccSheet .hd span{display:block;font-size:12px;color:#64748b}
+    #ccSheet h3{font-size:19px;font-weight:700;color:#0f172a;margin:0 0 4px}
+    #ccSheet .sum{font-size:15px;color:#334155}
+    #ccSheet .note{font-size:12px;color:#64748b;margin-top:8px}
+    .cc-ep{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:7px 0;color:inherit}
     .cc-ep img{flex:none;width:88px;aspect-ratio:16/9;border-radius:8px;object-fit:cover;background:#e2e8f0}
     .cc-ep .t{flex:1;min-width:0}
     .cc-ep small{display:inline-block;font-size:11px;font-weight:600;color:#2F5D46;background:#E8F0EB;padding:1px 6px;border-radius:6px}
     .cc-ep b{display:block;font-size:14px;font-weight:600;color:#0f172a;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
     .cc-ep .len{font-size:12px;color:#64748b}
-    .cc-acts{display:flex;gap:8px;margin-top:12px}
+    .cc-acts{display:flex;gap:8px;margin-top:14px}
     .cc-acts a,.cc-acts button{flex:1;display:flex;align-items:center;justify-content:center;min-height:44px;border-radius:12px;font-size:14px;font-weight:600}
     .cc-acts .pri{background:#2F5D46;color:#fff}
     .cc-acts .soft{background:#E8F0EB;color:#2F5D46}
+    #ccSheet .close{display:block;width:100%;min-height:44px;margin-top:10px;border-radius:12px;background:#f1f5f9;color:#334155;font-size:14px;font-weight:600}
   </style>
 </head>
 <body class="text-slate-800 pb-24 overflow-x-hidden">
 
   <!-- 상단 헤더 & 검색/필터 영역 -->
   <header class="bg-white border-b border-slate-200 shadow-sm" style="position:relative">
-    <span style="position:absolute;top:8px;right:12px;font-size:10px;color:#94a3b8;line-height:1;">v1.7.1 · 2026.12.20</span>
+    <span style="position:absolute;top:8px;right:12px;font-size:10px;color:#94a3b8;line-height:1;">v1.7.2 · 2026.12.20</span>
     <div class="max-w-5xl mx-auto px-4 py-6 sm:py-8">
       
       <!-- 1. 중앙 타이틀 & 대형 글로벌 검색창 -->
@@ -220,7 +232,7 @@ gtag('js',new Date());gtag('config','G-8RPRY677HC');var s=document.createElement
     <section id="ccBox" hidden>
       <h2>마음숲 코치 강의</h2>
       <p class="sub" id="ccSub">1월 마음숲플러스 시작 전까지 누구나 볼 수 있어요</p>
-      <div id="ccList" class="space-y-4"></div>
+      <div id="ccList" class="cc-list"></div>
     </section>
     <div class="flex items-center justify-between gap-2 mb-1.5">
       <div class="font-bold text-slate-800 text-sm min-w-0 truncate" role="status" aria-live="polite"><span id="resultContext">전체 영상</span> · <span id="videoCount" class="text-emerald-700">0</span>개</div>
@@ -263,6 +275,9 @@ gtag('js',new Date());gtag('config','G-8RPRY677HC');var s=document.createElement
       <a id="talkLink" href="https://talk.maumsoop.com/?from=library" target="_blank" rel="noopener" style="display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px;background:#0f172a;color:#fff;font-size:14px;text-decoration:none;border-top:1px solid #1e293b"><span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">이 영상 보고 마음이 복잡해졌다면</span><span style="flex:none;font-weight:700;color:#B9D3C1">털어놓기 →</span></a>
     </div>
   </div>
+
+  <!-- v1.7.2 코치 강의 아래 창 -->
+  <div id="ccSheet" role="dialog" aria-modal="true" aria-labelledby="ccSheetTitle"><div class="sh"><div class="grip"></div><div id="ccSheetBody"></div><button type="button" class="close" id="ccSheetClose">닫기</button></div></div>
 
   <!-- 복사 완료/실패 알림 (role="status" 적용) -->
   <div id="toast" role="status" aria-live="polite" class="fixed bottom-6 right-6 bg-slate-900 text-white px-5 py-3.5 rounded-xl shadow-xl text-sm font-medium hidden z-50 transition-opacity">
@@ -988,43 +1003,62 @@ gtag('js',new Date());gtag('config','G-8RPRY677HC');var s=document.createElement
       const has = ccData && ccData.courses && ccData.courses.some(c => c.items && c.items.length);
       box.hidden = !(has && currentCategory === "전체" && !currentKeyword && !searchQuery);
     }
+    let CC = [];
+    function ccPhoto(p) { return p ? (/^https?:/.test(p) ? p : "https://maumsoop.com" + p) : ""; }
     function renderCoachCourses() {
       const list = (ccData && ccData.courses || []).filter(c => c.items && c.items.length);
       if (!list.length) { ccVisible(); return; }
-      const anyPlus = list.some(c => c.status === "plus");
+      if (!CC.length || CC.map(c => c.id).sort().join() !== list.map(c => c.id).sort().join()) {
+        CC = list.slice(); for (let i = CC.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [CC[i], CC[j]] = [CC[j], CC[i]]; }
+      } else CC = CC.map(c => list.find(x => x.id === c.id));
+      const anyPlus = CC.some(c => c.status === "plus");
       document.getElementById("ccSub").textContent = anyPlus ? "마음숲플러스 회원이 볼 수 있는 코치 강의예요" : "1월 마음숲플러스 시작 전까지 누구나 볼 수 있어요";
-      document.getElementById("ccList").innerHTML = list.map(c => {
+      document.getElementById("ccList").innerHTML = CC.map((c, k) => {
         const plus = c.status === "plus";
-        const first = (c.items.find(i => i.label === "1강") || c.items[0]).id;
-        const photo = c.photo ? (/^https?:/.test(c.photo) ? c.photo : "https://maumsoop.com" + c.photo) : "";
-        const ep = i => {
-          const locked = plus && i.label !== "미리보기";
-          const inner = `<img src="https://i.ytimg.com/vi/${i.id}/mqdefault.jpg" alt="" loading="lazy"><span class="t">${i.label ? `<small>${ccEsc(i.label)}</small>` : ""}<b>${ccEsc(i.name)}</b>${i.len ? `<span class="len">${ccEsc(i.len)}</span>` : ""}</span><span aria-hidden="true">${locked ? "🔒" : "▶"}</span>`;
-          return locked
-            ? `<a class="cc-ep" href="https://www.youtube.com/watch?v=${i.id}" target="_blank" rel="noopener">${inner}</a>`
-            : `<button type="button" class="cc-ep" data-ccplay="${i.id}" data-title="${ccEsc(c.title + " " + (i.label ? i.label + " · " : "") + i.name)}">${inner}</button>`;
-        };
-        return `<article class="cc-card">
-          <button type="button" class="cc-cover" data-ccplay="${c.cover}" data-title="${ccEsc(c.title)}"><img src="https://i.ytimg.com/vi/${c.cover}/maxresdefault.jpg" alt="${ccEsc(c.coach + " " + c.title)}" loading="lazy" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='https://i.ytimg.com/vi/${c.cover}/hqdefault.jpg'}"><span class="cc-badge${plus ? " plus" : ""}">${plus ? "마음숲플러스" : "미리 공개"}</span><span class="cc-play">▶</span></button>
-          <div class="cc-body">
-            <div class="cc-coach">${photo ? `<img src="${ccEsc(photo)}" alt="${ccEsc(c.coach)} 사진" loading="lazy">` : ""}<div><b>${ccEsc(c.coach)}${c.field ? " · " + ccEsc(c.field) : ""}</b>${c.with ? `<span>함께: ${ccEsc(c.with)}</span>` : ""}</div></div>
-            <h3>${ccEsc(c.title)}</h3>
-            ${c.summary ? `<p>${ccEsc(c.summary)}</p>` : ""}
-            <p class="cc-meta">${plus ? `🔒 강의 ${c.lessons}편 · 마음숲플러스 전용` : "1월부터 멤버십 전용으로 전환됩니다 (미리보기 제외)"}</p>
-            <div class="cc-eps">${c.items.map(ep).join("")}</div>
-            <div class="cc-acts">
-              ${plus ? `<a class="pri" href="https://www.youtube.com/channel/UC5x_pbRX9s0YQGwUbP79USw/join" target="_blank" rel="noopener">마음숲플러스 가입하기</a>` : `<button type="button" class="pri" data-ccplay="${first}" data-title="${ccEsc(c.title)}">▶ 1강부터 보기</button>`}
-              <a class="soft" href="${ccEsc(c.playlist)}" target="_blank" rel="noopener">유튜브에서 보기</a>
-            </div>
-          </div>
-        </article>`;
+        const pre = c.items.filter(i => i.label === "미리보기").length;
+        const photo = ccPhoto(c.photo);
+        return `<button type="button" class="cc-card" data-cc="${k}" aria-label="${ccEsc(c.coach + " " + c.title + " 강의 목록 보기")}">
+          <span class="cc-cover"><img src="https://i.ytimg.com/vi/${c.cover}/mqdefault.jpg" alt="" loading="lazy"><span class="cc-badge${plus ? " plus" : ""}">${plus ? "마음숲플러스" : "미리 공개"}</span></span>
+          <span class="cc-cbody"><span class="cc-coach">${photo ? `<img src="${ccEsc(photo)}" alt="" loading="lazy">` : ""}<b>${ccEsc(c.coach)}${c.field ? " · " + ccEsc(c.field) : ""}</b></span>
+          <h3>${ccEsc(c.title)}</h3><span class="cc-meta">${plus ? "🔒 " : "▶ "}강의 ${c.lessons}개${pre ? ` · 미리보기 ${pre}개` : ""}</span></span>
+        </button>`;
       }).join("");
       ccVisible();
     }
+    function openCC(c) {
+      if (!c) return;
+      const plus = c.status === "plus";
+      const first = (c.items.find(i => i.label === "1강") || c.items[0]).id;
+      const photo = ccPhoto(c.photo);
+      const ep = i => {
+        const locked = plus && i.label !== "미리보기";
+        const inner = `<img src="https://i.ytimg.com/vi/${i.id}/mqdefault.jpg" alt="" loading="lazy"><span class="t">${i.label ? `<small>${ccEsc(i.label)}</small>` : ""}<b>${ccEsc(i.name)}</b>${i.len ? `<span class="len">${ccEsc(i.len)}</span>` : ""}</span><span aria-hidden="true">${locked ? "🔒" : "▶"}</span>`;
+        return locked
+          ? `<a class="cc-ep" href="https://www.youtube.com/watch?v=${i.id}" target="_blank" rel="noopener">${inner}</a>`
+          : `<button type="button" class="cc-ep" data-ccplay="${i.id}" data-title="${ccEsc(c.title + " " + (i.label ? i.label + " · " : "") + i.name)}">${inner}</button>`;
+      };
+      document.getElementById("ccSheetBody").innerHTML = `
+        <div class="hd">${photo ? `<img src="${ccEsc(photo)}" alt="${ccEsc(c.coach)} 사진">` : ""}<div><b>${ccEsc(c.coach)}${c.field ? " · " + ccEsc(c.field) : ""}</b>${c.with ? `<span>함께: ${ccEsc(c.with)}</span>` : ""}</div></div>
+        <h3 id="ccSheetTitle">${ccEsc(c.title)}</h3>
+        ${c.summary ? `<p class="sum">${ccEsc(c.summary)}</p>` : ""}
+        <p class="note">${plus ? `🔒 강의 ${c.lessons}개 · 마음숲플러스 전용` : "1월부터 멤버십 전용으로 전환됩니다 (미리보기 제외)"}</p>
+        <div style="margin-top:10px">${c.items.map(ep).join("")}</div>
+        <div class="cc-acts">
+          ${plus ? `<a class="pri" href="https://www.youtube.com/channel/UC5x_pbRX9s0YQGwUbP79USw/join" target="_blank" rel="noopener">마음숲플러스 가입하기</a>` : `<button type="button" class="pri" data-ccplay="${first}" data-title="${ccEsc(c.title)}">▶ 1강부터 보기</button>`}
+          <a class="soft" href="${ccEsc(c.playlist)}" target="_blank" rel="noopener">유튜브에서 보기</a>
+        </div>`;
+      document.getElementById("ccSheet").classList.add("open");
+    }
+    function closeCC() { document.getElementById("ccSheet").classList.remove("open"); }
     document.addEventListener("click", e => {
-      const b = e.target.closest && e.target.closest("[data-ccplay]");
-      if (b) openModal(b.dataset.ccplay, b.dataset.title, b);
+      const t = e.target;
+      const card = t.closest && t.closest("[data-cc]");
+      if (card) { openCC(CC[+card.dataset.cc]); return; }
+      if (t.id === "ccSheet" || t.id === "ccSheetClose") { closeCC(); return; }
+      const b = t.closest && t.closest("[data-ccplay]");
+      if (b) { closeCC(); openModal(b.dataset.ccplay, b.dataset.title, b); }
     });
+    document.addEventListener("keydown", e => { if (e.key === "Escape") closeCC(); });
     async function loadCoachCourses() {
       try { const c = localStorage.getItem("msq_cc_v2"); if (c) { ccData = JSON.parse(c); renderCoachCourses(); } } catch (e) {}
       try {
