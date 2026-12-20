@@ -1,7 +1,7 @@
-/* 마음숲 라이브러리 · 화면 저장(서비스 워커) v1 (2026-11-18)
+/* 마음숲 라이브러리 · 화면 저장(서비스 워커) v2 (2026-12-20) — 새 버전 확인(?vcheck)은 저장 안 함 · v1 (2026-11-18)
    - 한 번 연 화면을 휴대폰에 저장해 두고, 다음에 열 때 저장본을 바로 보여 줌 → 뒤에서 새 화면을 받아 저장 (다음 열 때 반영)
    - 데이터(구글 시트·서버·AI 대화)는 저장하지 않고 늘 새로 받음 */
-const CACHE = 'msq-library-v1';
+const CACHE = 'msq-library-v2';
 const PRE = ["/", "/favicon.svg", "/favicon-32.png", "/apple-touch-icon.png", "/icon-192.png", "/site.webmanifest"];
 const CDN = /^https:\/\/(unpkg\.com\/lucide@|cdn\.jsdelivr\.net\/gh\/orioncactus\/pretendard@)/;
 self.addEventListener('install', e => {
@@ -21,6 +21,7 @@ self.addEventListener('fetch', e => {
   const same = u.origin === location.origin;
   if (!same && !CDN.test(r.url)) return;                       // 시트·서버·유튜브 등은 건드리지 않음
   if (same && (u.pathname.startsWith('/api/') || u.pathname.startsWith('/.netlify/'))) return;
+  if (same && u.searchParams.has('vcheck')) return;              // v2 새 버전 확인은 늘 서버에서 (저장하지 않음)
   const page = same && r.mode === 'navigate' && (u.pathname === '/' || u.pathname === '/index.html');
   if (same && r.mode === 'navigate' && !page) return;           // 다른 페이지(사이트맵 등)는 그대로
   const key = page ? '/' : r;
