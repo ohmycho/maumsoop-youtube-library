@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <!--
   마음숲 라이브러리 (예전 이름: 마음숲 영상 라이브러리)
-  버전: v1.7.5 (2026-12-21) — 코치 강의 카드를 광고 썸네일처럼 작게(연녹색 띠, 88px 썸네일 + 코치·제목·뱃지 한 줄씩), 제목줄 작게
+  버전: v1.7.6 (2026-12-26) — 코치 강의 칸: 제목 '마음숲 전문코치 강의' + NEW 배지, 진한 초록 판(배경색 다르게)으로 영상 목록과 분리, 카드는 흰색
+  v1.7.5 (2026-12-21) — 코치 강의 카드를 광고 썸네일처럼 작게(연녹색 띠, 88px 썸네일 + 코치·제목·뱃지 한 줄씩), 제목줄 작게
   v1.7.4 (2026-12-20) — 새 버전 알림 띠: 열 때(3초 뒤)·다시 볼 때 서버 화면 버전을 확인해 다르면 '새 버전이 나왔어요 · 바로 적용'(저장본 지우고 새로 불러옴). 화면 저장 때문에 새 버전이 한 번 늦게 보이던 것. sw v2: 버전 확인(?vcheck)은 저장하지 않음
   v1.7.3 (2026-12-20) — 코치 강의: 회원 전용(멤버십) 영상은 자동으로 🔒 + 유튜브로, 배지 '멤버십', 첫 버튼 '멤버십 가입하기'
   v1.7.2 (2026-12-20) — 코치 강의를 홈페이지와 같게: 작은 카드 옆으로 넘기기(넓은 화면 한 줄 3장), 누르면 아래 창에 소개·강의 목록, 열 때마다 순서 섞기, 수는 '강의 3개 · 미리보기 1개'
@@ -30,7 +31,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="version" content="v1.7.5">
+  <meta name="version" content="v1.7.6">
   <title>마음숲 라이브러리 | 분당 마음숲심리코칭 고민별 영상 · 분당 심리상담·심리코칭</title>
   <meta name="description" content="분당 마음숲심리코칭(분당 심리상담·분당 심리코칭)의 영상 400여 개를 등교거부·스마트폰·무기력·부모 내면치유 등 우리 집 고민별로 찾아보세요. 김지연 박사와 마음숲 코치들의 무료 영상 모음.">
   <meta name="keywords" content="분당 심리코칭, 분당 심리상담, 분당 마음숲, 마음숲심리코칭, 마음숲, 분당 정자동 심리상담, 분당 부모상담, 분당 청소년상담, 김지연 박사">
@@ -115,12 +116,15 @@ gtag('js',new Date());gtag('config','G-8RPRY677HC');var s=document.createElement
   <style>
     /* v1.7.2 마음숲 코치 강의 — 작은 카드 옆으로 넘기기, 누르면 아래 창 */
     /* v1.7.5 코치 강의: 광고 썸네일처럼 작게, 영상 목록과 구분되는 연녹색 띠 */
-    #ccBox{margin-bottom:20px}
-    #ccBox h2{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:#2F5D46;margin:0 0 8px}
-    #ccBox h2 .sub{font-size:12px;font-weight:500;color:#64748b;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    /* v1.7.6 전문코치 강의: 진한 초록 판으로 영상 목록과 확실히 나눔 + NEW */
+    #ccBox{margin:0 0 28px;padding:14px 16px 16px;border-radius:20px;background:linear-gradient(135deg,#2F5D46 0%,#24493A 100%);overflow:hidden;box-shadow:0 6px 20px rgba(47,93,70,.18)}
+    #ccBox .cc-head{display:flex;align-items:center;gap:8px;margin-bottom:2px}
+    #ccBox .cc-new{flex:none;font-size:11px;font-weight:800;letter-spacing:.04em;background:#FDE68A;color:#713F12;padding:2px 7px;border-radius:6px}
+    #ccBox h2{font-size:16px;font-weight:700;color:#fff;margin:0}
+    #ccBox .sub{display:block;font-size:12px;font-weight:500;color:#CFE3D7;margin:0 0 12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
     .cc-list{display:flex;gap:8px;margin:0 -16px;padding:0 16px 2px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 16px;scrollbar-width:none;overscroll-behavior-x:contain}
     .cc-list::-webkit-scrollbar{display:none}
-    .cc-card{flex:0 0 288px;scroll-snap-align:start;display:flex;align-items:center;gap:10px;padding:8px 10px 8px 8px;background:#EEF4F0;border:1px solid #D7E5DC;border-radius:12px;text-align:left;min-height:64px}
+    .cc-card{flex:0 0 288px;scroll-snap-align:start;display:flex;align-items:center;gap:10px;padding:8px 10px 8px 8px;background:#fff;border:0;border-radius:12px;text-align:left;min-height:64px}
     .cc-card:only-child{flex:1 1 auto}
     .cc-cover{position:relative;flex:none;width:88px;aspect-ratio:16/9;border-radius:8px;overflow:hidden;background:#d7e5dc}
     .cc-cover img{width:100%;height:100%;object-fit:cover}
@@ -162,7 +166,7 @@ gtag('js',new Date());gtag('config','G-8RPRY677HC');var s=document.createElement
 
   <!-- 상단 헤더 & 검색/필터 영역 -->
   <header class="bg-white border-b border-slate-200 shadow-sm" style="position:relative">
-    <span style="position:absolute;top:8px;right:12px;font-size:10px;color:#94a3b8;line-height:1;">v1.7.5 · 2026.12.21</span>
+    <span style="position:absolute;top:8px;right:12px;font-size:10px;color:#94a3b8;line-height:1;">v1.7.6 · 2026.12.26</span>
     <div class="max-w-5xl mx-auto px-4 py-6 sm:py-8">
       
       <!-- 1. 중앙 타이틀 & 대형 글로벌 검색창 -->
@@ -236,7 +240,8 @@ gtag('js',new Date());gtag('config','G-8RPRY677HC');var s=document.createElement
   <main class="max-w-5xl mx-auto px-4 mt-6">
     <!-- v1.7.0 마음숲 코치 강의 (maumsoop.com/api/coach-courses) · 검색·주제 선택 중엔 숨김 -->
     <section id="ccBox" hidden>
-      <h2>마음숲 코치 강의 <span class="sub" id="ccSub"></span></h2>
+      <div class="cc-head"><span class="cc-new">NEW</span><h2>마음숲 전문코치 강의</h2></div>
+      <p class="sub" id="ccSub"></p>
       <div id="ccList" class="cc-list"></div>
     </section>
     <div class="flex items-center justify-between gap-2 mb-1.5">
@@ -1024,7 +1029,7 @@ gtag('js',new Date());gtag('config','G-8RPRY677HC');var s=document.createElement
         CC = list.slice(); for (let i = CC.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [CC[i], CC[j]] = [CC[j], CC[i]]; }
       } else CC = CC.map(c => list.find(x => x.id === c.id));
       const anyPlus = CC.some(c => c.status === "plus"), anyMem = CC.some(c => c.members);
-      document.getElementById("ccSub").textContent = anyPlus ? "마음숲플러스 전용" : anyMem ? "미리보기는 누구나" : "1월까지 누구나";
+      document.getElementById("ccSub").textContent = anyPlus ? "마음숲플러스 회원이 볼 수 있는 강의예요" : anyMem ? "미리보기는 누구나, 강의는 멤버십 회원이 볼 수 있어요" : "1월까지 누구나 볼 수 있어요";
       document.getElementById("ccList").innerHTML = CC.map((c, k) => {
         const plus = c.status === "plus", mem = plus || c.members;
         const pre = c.items.filter(i => i.label === "미리보기").length;
